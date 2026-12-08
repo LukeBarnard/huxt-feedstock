@@ -1,0 +1,74 @@
+schema_version: 1
+
+context:
+  version: "5.1.1"
+  python_min: "3.14"
+
+package:
+  name: huxt
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/h/huxt/huxt-${{ version }}.tar.gz
+  sha256: b33de18afb81efc11be34e7bd886ae0ab2ba252edcfb5f2132e7fd695d229155
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - huxt-make-ephemeris = huxt.scripts.make_ephemeris:main
+      - huxt-open-examples = huxt.scripts.open_examples_notebook:main
+
+requirements:
+  host:
+    - python >=3.14
+    - setuptools >=84.2.1
+    - pip
+  run:
+    - python >=3.14
+    - appdirs >=1.4.4
+    - astropy >=8.0.3
+    - dtaidistance >=2.5.1
+    - h5py >=3.16.0
+    - httplib2 >=0.32.1
+    - imageio >=2.38.2
+    - imageio-ffmpeg >=0.8.2
+    - jupyterlab >=4.6.7
+    - matplotlib-base >=3.11.2
+    - netcdf4 >=1.7.5
+    - numba >=0.68.1
+    - numpy >=2.5.5
+    - pandas >=3.1.2
+    - pytest >=9.2.0
+    - requests >=2.34.2
+    - scipy >=1.18.1
+    - sunpy >=8.0.1
+    - tqdm >=4.70.1
+
+tests:
+  - python:
+      imports:
+        - huxt
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  - files:
+      source:
+        - tests/
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pytest
+    script:
+      - pytest tests
+
+about:
+  summary: Heliospheric Upwind eXtrapolation with Time-dependence. A computationally efficient solar wind model.
+  license: MIT
+  license_file: LICENSE.md
+  homepage: https://github.com/University-of-Reading-Space-Science/HUXt
+
+extra:
+  recipe-maintainers:
+    - LukeBarnard
